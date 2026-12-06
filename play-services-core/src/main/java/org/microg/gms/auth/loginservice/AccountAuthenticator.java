@@ -79,7 +79,6 @@ public class AccountAuthenticator extends AbstractAccountAuthenticator {
 
     @Override
     public Bundle confirmCredentials(AccountAuthenticatorResponse response, Account account, Bundle options) throws NetworkErrorException {
-        Log.d(TAG, "confirmCredentials: " + account + ", " + options);
         final Bundle result = new Bundle();
         result.putBoolean(AccountManager.KEY_BOOLEAN_RESULT, true);
         return result;
@@ -108,7 +107,6 @@ public class AccountAuthenticator extends AbstractAccountAuthenticator {
     @Override
     public Bundle getAuthToken(AccountAuthenticatorResponse response, Account account, String authTokenType, Bundle options) throws NetworkErrorException {
         options.keySet();
-        Log.d(TAG, "getAuthToken: " + account + ", " + authTokenType + ", " + options);
         String app = options.getString(KEY_ANDROID_PACKAGE_NAME);
         app = PackageUtils.getAndCheckPackageWithoutSpoofing(context, app, options.getInt(KEY_CALLER_UID), options.getInt(KEY_CALLER_PID));
         AuthManager authManager;
@@ -151,7 +149,6 @@ public class AccountAuthenticator extends AbstractAccountAuthenticator {
         try {
             AuthResponse res = requestAuthForAccountManager(authManager, account, true);
             if (res.auth != null) {
-                Log.d(TAG, "getAuthToken: " + res.auth);
                 Bundle result = new Bundle();
                 result.putString(KEY_ACCOUNT_TYPE, account.type);
                 result.putString(KEY_ACCOUNT_NAME, account.name);
@@ -262,7 +259,6 @@ public class AccountAuthenticator extends AbstractAccountAuthenticator {
 
     @Override
     public Bundle updateCredentials(AccountAuthenticatorResponse response, Account account, String authTokenType, Bundle options) throws NetworkErrorException {
-        Log.d(TAG, "updateCredentials: " + account + ", " + authTokenType + ", " + options);
         return null;
     }
 }

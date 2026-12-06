@@ -10,7 +10,7 @@ buildscript {
     ext.cronetVersion = '102.5005.125'
     ext.wearableVersion = '0.1.1'
 
-    ext.kotlinVersion = '1.9.22'
+    ext.kotlinVersion = '2.4.20'
     ext.coroutineVersion = '1.7.3'
 
     ext.annotationVersion = '1.7.1'
@@ -36,7 +36,7 @@ buildscript {
     ext.ktorVersion = '2.3.13'
     ext.wireVersion = '6.4.6'
     ext.tinkVersion = '1.13.0'
-    ext.guavaVersion = '33.5.0-android'
+    ext.guavaVersion = '33.7.2-android'
 
     ext.androidBuildGradleVersion = '8.13.2'
 

@@ -14,7 +14,7 @@ import dalvik.system.DexClassLoader
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
-import java.security.cert.Certificate
+import com.android.apksig.ApkVerifier
 import java.util.*
 
 open class HandleProxyFactory(private val context: Context) {
@@ -85,10 +85,10 @@ open class HandleProxyFactory(private val context: Context) {
     }
 
     private fun verifyApkSignature(apk: File): Boolean {
-        return true
-        val certificates: Array<Certificate> = TODO()
-        if (certificates.size != 1) return false
-        return Arrays.equals(MessageDigest.getInstance("SHA-256").digest(certificates[0].encoded), PROD_CERT_HASH)
+        val result = ApkVerifier.Builder(apk).build().verify()
+        if (!result.isVerified) return false
+        val signer = result.signerCertificates.singleOrNull() ?: return false
+        return MessageDigest.isEqual(MessageDigest.getInstance("SHA-256").digest(signer.encoded), PROD_CERT_HASH)
     }
 
     protected fun loadClass(vmKey: String, bytes: ByteArray = ByteArray(0)): Class<*> {

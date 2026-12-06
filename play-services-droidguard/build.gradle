@@ -43,6 +43,7 @@ apply from: '../gradle/publish-android.gradle'
 description = 'microG implementation of play-services-droidguard'
 
 dependencies {
+    implementation "com.android.tools.build:apksig:$androidBuildGradleVersion"
     api project(':play-services-base')
 
     implementation "androidx.annotation:annotation:$annotationVersion"

@@ -9,7 +9,6 @@ import android.accounts.Account
 import android.accounts.AccountManager
 import android.content.Context
 import android.os.LocaleList
-import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
 import google.internal.notifications.v1.AppBlockState
@@ -40,11 +39,9 @@ import org.microg.gms.gcm.GMS_NOTS_OAUTH_SERVICE
 import org.microg.gms.gcm.createGrpcClient
 import org.microg.gms.profile.Build
 import org.microg.gms.profile.Build.VERSION.SDK_INT
-import org.microg.gms.utils.toBase64
 import java.util.Locale
 import java.util.TimeZone
 
-private const val TAG = "ChimeGmsRegistration"
 private const val DEFAULT_TTL = 15_552_000
 private const val DEFAULT_CHANNEL_NUMBER = "-1"
 
@@ -52,13 +49,11 @@ class ChimeGmsRegistrationHelper(val context: Context) {
     private val chimeAccountsStore = context.getSharedPreferences("chime_gms_accounts", Context.MODE_PRIVATE)
 
     suspend fun handleRegistration(regId: String, reason: RegistrationReason = RegistrationReason.ACCOUNT_CHANGED): List<Account> {
-        Log.d(TAG, "handle Account Registration regId:$regId")
         clearDeletedAccountRegistration()
         val accounts = AccountManager.get(context).getAccountsByType(AuthConstants.DEFAULT_ACCOUNT_TYPE).filter {
             val accountRegistration = getAccountRegistration(it.name)
             accountRegistration == null || accountRegistration.registrationStatus != RegistrationStatus.STATUS_REGISTERED
         }
-        Log.d(TAG, "handleRegistration: needRegistration: ${accounts.joinToString("|") { it.name }}")
         if (accounts.isEmpty()) return emptyList()
         val authTokens = withContext(Dispatchers.IO) {
             accounts.mapNotNull {
@@ -66,20 +61,15 @@ class ChimeGmsRegistrationHelper(val context: Context) {
                 if (authToken != null) Pair(it.name, authToken) else null
             }
         }
-        Log.d(TAG, "authTokens: $authTokens")
         if (authTokens.isEmpty()) return emptyList()
         val response = withContext(Dispatchers.IO) {
             val request = buildRegistrationRequest(authTokens, reason, regId)
-            Log.d(TAG, "Registration request: ${request.encode().toBase64()}")
             val api = createGrpcClient<NotificationsApiServiceClient>(
                 baseUrl = GMS_NOTS_BASE_URL,
                 interceptor = AuthHeaderInterceptor(authTokens.first().second)
             )
-            runCatching { api.MultiLoginUpdate().executeBlocking(request) }.onFailure {
-                Log.d(TAG, "handleRegistration: failed!", it)
-            }.getOrNull()
+            runCatching { api.MultiLoginUpdate().executeBlocking(request) }.getOrNull()
         }
-        Log.d(TAG, "Registration response: $response")
         if (response == null) return emptyList()
         accounts.map {
             val accountId = it.name.hashCode().toString()
@@ -92,7 +82,6 @@ class ChimeGmsRegistrationHelper(val context: Context) {
                 obfuscatedGaiaId = result?.obfuscatedGaiaId
             )
         }.forEach { saveAccountRegistration(it) }
-        Log.d(TAG, "Registration success : ${accounts.joinToString("|") { it.name }}")
         return accounts
     }
 

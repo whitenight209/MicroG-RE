@@ -152,7 +152,6 @@ class PoTokenHelper(val context: Context) {
         ) {
 
             override fun deliverResponse(response: GetPoIntegrityTokenResponse?) {
-                Log.d(TAG, "PoTokenHelper postPoTokenForGms response: $response")
                 future.onResponse(response)
             }
 
@@ -294,7 +293,6 @@ class PoTokenHelper(val context: Context) {
             KeySet.ADAPTER.decode(result)
         }
 
-        Log.d(TAG, "buildPoToken: keySetStr: $keySetStr tokenDesc: $tokenDesc tokenBackup: $tokenBackup")
         if (TextUtils.isEmpty(tokenDesc) || TextUtils.isEmpty(tokenBackup)) {
             throw RuntimeException("buildPoToken -> tokenDesc or tokenBackup is null")
         }

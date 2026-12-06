@@ -137,7 +137,6 @@ public class LoginActivity extends AssistantActivity {
         webView.setWebViewClient(new WebViewClientCompat() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                Log.d(TAG, "shouldOverrideUrlLoading: url: " + url);
                 Uri uri = Uri.parse(url);
                 String uriPath = uri.getPath();
                 if (uriPath != null && uriPath.contains("/signup")) {
@@ -153,7 +152,6 @@ public class LoginActivity extends AssistantActivity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
-                Log.d(TAG, "pageFinished: " + view.getUrl());
                 Uri uri = Uri.parse(view.getUrl());
 
                 // Begin login.
