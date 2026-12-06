@@ -197,7 +197,6 @@ public class AuthManager {
     }
 
     public String peekAuthToken() {
-        Log.d(TAG, "peekAuthToken: " + buildTokenKey());
         return getAccountManager().peekAuthToken(getAccount(), buildTokenKey());
     }
 

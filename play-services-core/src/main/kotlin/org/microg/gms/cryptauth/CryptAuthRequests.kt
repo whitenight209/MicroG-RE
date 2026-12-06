@@ -1,7 +1,6 @@
 package org.microg.gms.cryptauth
 
 import android.content.Context
-import android.util.Log
 import com.google.android.gms.BuildConfig
 import cryptauthv2.ApplicationSpecificMetadata
 import cryptauthv2.ClientAppMetadata
@@ -113,7 +112,6 @@ private suspend fun Context.cryptAuthQuery(url: String, authToken: String, reque
         setRequestProperty("Content-Type", "application/json")
     }
 
-    Log.d(TAG, "-- Request --\n$requestBody")
     val os = connection.outputStream
     os.write(requestBody.toString().toByteArray())
     os.close()
@@ -129,7 +127,6 @@ private suspend fun Context.cryptAuthQuery(url: String, authToken: String, reque
     }
 
     val result = String(Utils.readStreamToEnd(connection.inputStream))
-    Log.d(TAG, "-- Response --\n$result")
     try {
         JSONObject(result)
 

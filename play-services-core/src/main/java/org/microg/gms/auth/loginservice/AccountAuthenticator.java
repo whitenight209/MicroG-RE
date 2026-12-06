@@ -176,7 +176,7 @@ public class AccountAuthenticator extends AbstractAccountAuthenticator {
                 return result;
             }
         } catch (ReauthenticationRequiredException e) {
-            Log.w(TAG, "Re-authentication required for account " + account.name, e);
+            Log.w(TAG, "Re-authentication required");
             return createReAuthIntentResult(response, account, options);
         } catch (Exception e) {
             Log.w(TAG, e);
@@ -234,7 +234,6 @@ public class AccountAuthenticator extends AbstractAccountAuthenticator {
 
     @Override
     public Bundle hasFeatures(AccountAuthenticatorResponse response, Account account, String[] features) throws NetworkErrorException {
-        Log.d(TAG, "hasFeatures: " + account + ", " + Arrays.toString(features));
         AccountManager accountManager = AccountManager.get(context);
         String services = accountManager.getUserData(account, "services");
         boolean res = true;
